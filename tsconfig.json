@@ -8,6 +8,7 @@
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noEmit": true,
+    "types": ["node"],
     "skipLibCheck": true
   },
   "include": ["src", "tests"]

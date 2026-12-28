@@ -41,6 +41,12 @@ describe('책 추천', () => {
     expect(ids(r.matched)).toEqual(['1', '3', '5']);
     expect(r.newField?.id).toBe('7');
   });
+  it('저자 이름 뒤의 원작·편역 표시는 떼고 비교한다', () => {
+    const r = recommend(me, ['소설'], [
+      book('1', '소설', 1, '프리드리히 니체 원작, 어나니머스 편역'), book('2', '소설', 2, '프리드리히 니체'), book('3', '소설', 3),
+    ]);
+    expect(ids(r.matched)).toEqual(['1', '3']);
+  });
   it("'잘 모르겠어요'면 새 분야는 맞춤 3권에 없는 분야다", () => {
     const r = recommend(me, [], [
       book('1', '소설', 1), book('2', '역사', 2), book('3', '소설', 3), book('4', '역사', 4), book('5', '예술', 5),
