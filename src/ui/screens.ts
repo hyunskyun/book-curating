@@ -31,7 +31,7 @@ export function startScreen(ai: boolean): string {
       <div class="frames">
         <img class="frame frame-side frame-left" src="${shelf}" width="520" height="522" alt="">
         <img class="frame frame-side frame-right" src="${stack}" width="520" height="532" alt="">
-        <img class="frame frame-main" src="${board}" width="640" height="752" alt="분필로 ‘한 권 처방’이라고 쓰고 책 읽는 곰을 그린 칠판">
+        <img class="frame frame-main" src="${board}" width="1200" height="900" alt="‘한 권 처방’이라고 쓴 칠판 앞에서 두 사람이 책과 태블릿을 보는 모습">
       </div>
     </div></section>
     <section class="types"><div class="wrap">

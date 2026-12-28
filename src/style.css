@@ -58,12 +58,12 @@ noscript{display:block;padding:var(--gap)}
 .intro-hero .primary{min-width:15rem}
 .notice{margin-top:1rem;font-size:.8125rem;line-height:1.6;color:var(--soft);max-width:38rem}
 /* 액자 */
-.frames{position:relative;width:100%;height:27rem;margin-top:1rem}
+.frames{position:relative;width:100%;height:29rem;margin-top:1rem}
 .frame{position:absolute;display:block;background:#fff;padding:.625rem .625rem 2rem;border-radius:4px;box-shadow:0 18px 40px rgb(18 41 110/.28)}
-.frame-main{width:15.5rem;height:auto;left:50%;top:3.25rem;transform:translateX(-50%) rotate(15deg)}
+.frame-main{width:18.5rem;height:auto;left:50%;top:3.5rem;transform:translateX(-50%) rotate(15deg)}
 .frame-side{width:11rem;height:auto}
-.frame-left{left:-4.5rem;top:7.5rem;transform:rotate(-12deg)}
-.frame-right{right:-5.5rem;top:12.5rem;transform:rotate(-7deg)}
+.frame-left{left:-3rem;top:16rem;transform:rotate(-12deg)}
+.frame-right{right:-2.5rem;top:14.5rem;transform:rotate(-7deg)}
 .closing{padding:4.5rem 0}
 .closing .light{margin-top:1.75rem}
 .types{background:var(--tint) linear-gradient(180deg,#fff,#eef3ff);padding:3.5rem 0;text-align:center}
@@ -156,11 +156,11 @@ noscript{display:block;padding:var(--gap)}
 @media(min-width:768px){
 h2{font-size:1.75rem}
 .types ul{grid-template-columns:repeat(3,1fr)}
-.frames{height:33rem;max-width:58rem}
-.frame-main{width:20rem}
+.frames{height:36rem;max-width:64rem}
+.frame-main{width:33rem;top:4.5rem}
 .frame-side{width:16rem}
-.frame-left{left:1rem;top:8rem}
-.frame-right{right:1rem;top:9.5rem}
+.frame-left{left:0;top:15rem}
+.frame-right{right:0;top:5rem}
 .closing{padding:6.5rem 0}
 .q-body{flex:none;padding-top:3.5rem}
 .q-head h1{font-size:1.875rem}
