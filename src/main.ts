@@ -1,4 +1,3 @@
-import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './style.css';
 import books from 'virtual:books';
 import {
@@ -43,7 +42,7 @@ function showStart(focus: boolean): void {
   // 안내를 보지 못한 사람의 답은 AI에 보내지 않는다
   if (!aiEnabled) ai = undefined;
   else ai ??= newAiSession();
-  show(startScreen(ai !== undefined), focus);
+  show(startScreen(ai !== undefined, books), focus);
 }
 
 async function askNext(request: AiRequest): Promise<void> {

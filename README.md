@@ -18,7 +18,8 @@ Node.js 22 이상이 필요하다.
 | 책 목록 | `data/books.csv`. 모르는 값은 `미확인`으로 적는다 |
 | 인생책 카드의 글 | `src/content/life-note.ts` |
 | 고정 질문과 준비된 질문 | `src/core/questions.ts` |
-| 유형 이름과 문구 | `src/core/types.ts` |
+| 유형 이름과 짧은 문구 | `src/core/types.ts` |
+| 자세한 유형 설명 | `src/content/type-details.ts` |
 | 색과 크기 | `src/style.css` |
 
 ## 구조
@@ -54,4 +55,4 @@ AI를 끄면 답변은 브라우저 밖으로 나가지 않는다. 켜면 맞춤
 
 비밀값은 Pages 프로젝트의 Settings > Variables and Secrets와 로컬 `.dev.vars`에만 둔다. 항목 이름은 `.dev.vars.example`에 있다.
 
-글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1)이고 라이선스는 `public/pretendard-license.txt`에 있다.
+글꼴은 [SUIT](https://github.com/sun-typeface/SUIT)(SIL OFL 1.1)이고 라이선스는 `public/suit-license.txt`에 있다.
