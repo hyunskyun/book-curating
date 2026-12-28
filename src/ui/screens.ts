@@ -1,14 +1,20 @@
-import { FIELDS, FIELD_QUESTION, READER_TYPES, TOTAL_QUESTIONS, type Field, type Question } from '../core';
+import { FIELDS, FIELD_QUESTION, LIMITS, READER_TYPES, TOTAL_QUESTIONS, type Field, type Question } from '../core';
 import { ICON_BACK, ICON_CHECK, esc } from './html';
 
-export function startScreen(): string {
+const SITE_NAME = 'TSUTAa 한모 도서 제안 시스템';
+const AI_NOTICE = '맞춤 질문은 AI가 만듭니다. 답변이 Google에 전송되니 이름 같은 개인정보는 적지 마세요. 만 18세 이상만 이용해 주세요.';
+
+export function startScreen(ai: boolean): string {
   const spines = READER_TYPES.map((t, i) => `<li class="spine spine-${i % 5}"><span>${esc(t.name)}</span></li>`).join('');
   return `
   <section class="start">
     <div class="start-text">
+      <p class="site-name">${SITE_NAME}</p>
       <h1 tabindex="-1">7개 질문에 답하면 나에게 맞는 책 4권을 찾아 드려요</h1>
-      <p>2분 안팎이면 끝나요. 답변은 저장하지 않아요.</p>
+      <p>2분 안팎이면 끝나요. ${ai ? '이 사이트는 답변을' : '답변은'} 저장하지 않아요.</p>
       <button class="primary" type="button" data-action="start">질문 시작하기</button>
+      ${ai ? `<p class="notice">${AI_NOTICE}</p>` : ''}
+      <p class="notice">개인이 만든 사이트입니다.</p>
     </div>
     <ul class="shelf" aria-hidden="true">${spines}</ul>
   </section>`;
@@ -35,16 +41,17 @@ interface QuestionView {
   text: string;
   hint?: string;
   options: string;
+  extra?: string;
   className?: string;
   role: 'group' | 'radiogroup';
 }
-const questionScreen = ({ step, text, hint, options, className = '', role }: QuestionView): string => `
+const questionScreen = ({ step, text, hint, options, extra = '', className = '', role }: QuestionView): string => `
   <section class="question">
     ${bar(step)}
     <form class="q-body" novalidate>
-      <div class="q-head"><h1 id="q" tabindex="-1">${esc(text)}</h1>${hint ? `<p>${esc(hint)}</p>` : ''}</div>
+      <div class="q-head"><h1 id="q" tabindex="-1"${text.length > 28 ? ' class="long"' : ''}>${esc(text)}</h1>${hint ? `<p>${esc(hint)}</p>` : ''}</div>
       <div class="opts ${className}" role="${role}" aria-labelledby="q" aria-describedby="message">${options}</div>
-      <div class="q-foot"><p class="message" id="message" role="status"></p>
+      <div class="q-foot">${extra}<p class="message" id="message" role="status"></p>
         <button class="primary" type="submit">${step === TOTAL_QUESTIONS ? '결과 보기' : '다음 질문'}</button></div>
     </form>
   </section>`;
@@ -63,19 +70,33 @@ export function fieldScreen(selected: Field[] | undefined): string {
   });
 }
 
-export function choiceScreen(q: Question, step: number, choice: number | undefined): string {
+export function choiceScreen(q: Question, step: number, choice: number | undefined, note?: string): string {
   return questionScreen({
     step,
     text: q.text,
     options: q.options.map((o, i) => option('radio', String(i), o.label, i === choice)).join(''),
+    extra: note === undefined ? '' : noteField(note),
     role: 'radiogroup',
   });
 }
 
+const noteField = (note: string): string => `
+  <label class="note">재미있게 읽은 책과 이유가 있다면 적어 주세요. <span class="small">(선택, ${LIMITS.note}자까지)</span>
+    <textarea name="note" rows="2" maxlength="${LIMITS.note}">${esc(note)}</textarea></label>`;
+
+const PILE = '<div class="pile" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
+
+/** AI가 질문을 만드는 동안. 이전과 다시 하기는 그대로 쓸 수 있다. */
+export const waitingScreen = (step: number): string => `
+  <section class="question waiting">
+    ${bar(step)}
+    <div class="analyzing">${PILE}<h1 tabindex="-1">답에 맞는 질문을 만들고 있어요</h1></div>
+  </section>`;
+
 export function analyzingScreen(): string {
   return `
   <section class="analyzing">
-    <div class="pile" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    ${PILE}
     <h1 tabindex="-1">답과 가까운 책을 고르고 있어요</h1>
   </section>`;
 }
