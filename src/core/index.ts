@@ -4,3 +4,6 @@ export * from './score';
 export * from './types';
 export * from './recommend';
 export * from './books';
+export * from './flow';
+export * from './link';
+export * from './describe';
