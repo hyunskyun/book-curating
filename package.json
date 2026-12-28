@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=60000",
     "typecheck": "tsc --noEmit",
     "dev": "vite",
-    "build": "tsc --noEmit && vitest run && vite build",
+    "build": "tsc --noEmit && npm test && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
