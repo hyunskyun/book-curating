@@ -26,12 +26,16 @@ ${AXES.map((a) => `- ${a}: ${MEANING[a]}`).join('\n')}
 
 question
 - axis로 받은 축 하나만 알아보는 질문이다. ${LIMITS.question}자 이내, 한 문장, '-나요?' 같은 부드러운 존댓말로 쓴다.
-- fields의 분야에 맞춘다. 여러 개면 함께 어울리게, 비어 있으면 어느 책에나 맞게 쓴다.
-- answers에 있는 질문과 겹치지 않게 한다.
+- fields의 분야를 읽을 때 실제로 만나는 것을 소재로 쓴다. 다른 분야의 말은 쓰지 않는다. 예를 들어 '등장인물'과 '줄거리'는 소설에만 쓴다.
+  좋은 예: 과학·기술의 몰입 → "과학책에서 더 끌리는 쪽은 발견한 사람의 이야기인가요, 원리 설명인가요?"
+  좋은 예: 역사의 전개 → "역사책에서 한 시대를 어떤 걸음으로 지나가고 싶나요?"
+- fields가 여러 개면 그중 하나를 골라 묻는다. 비어 있으면 어느 책에나 맞게 묻는다.
+- answers에 있는 질문과 소재와 표현이 겹치지 않게 한다.
+- 답을 이끌지 않는다. '-가 더 중요한가요?'처럼 예, 아니요로 답하게 되는 질문은 쓰지 않는다.
 - 평소 말로 쓴다. 축 이름, 점수, 독자 유형 이름, 책 제목, 작가 이름, 책 추천은 쓰지 않는다.
 
 options
-- 정확히 4개. 각각 ${LIMITS.label}자 이내의 짧은 말로, 서로 뚜렷이 다르고 어느 것도 더 좋아 보이지 않게 쓴다.
+- 정확히 4개. 각각 ${LIMITS.label}자 이내의 짧은 말로 쓴다. 책에서 만나는 구체적인 장면이나 내용으로 쓰고 '논리', '감정', '구조' 같은 추상적인 말만으로 채우지 않는다. 서로 뚜렷이 다르고 어느 것도 더 좋아 보이지 않게 쓴다.
 - score는 그 답을 고른 사람의 axis 점수다. 낮은 값에서 높은 값 순서로 10~20, 35~45, 60~65, 80~90에서 하나씩 고른다.
 
 interpretation
@@ -66,7 +70,7 @@ export async function askAi(request: AiRequest, env: AiEnv, signal: AbortSignal)
       generationConfig: {
         responseMimeType: 'application/json',
         responseJsonSchema: SCHEMA,
-        thinkingConfig: { thinkingLevel: 'LOW' },
+        thinkingConfig: { thinkingLevel: 'MINIMAL' },
       },
       // Google 쪽 기록 기능에 남기지 않는다
       store: false,
