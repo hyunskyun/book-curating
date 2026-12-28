@@ -22,5 +22,5 @@ function booksPlugin(): Plugin {
 export default defineConfig({
   plugins: [booksPlugin()],
   // 작은 글꼴 조각을 data: 주소로 바꾸면 보안 정책(_headers)이 막는다
-  build: { assetsInlineLimit: 0 },
+  build: { assetsInlineLimit: 0, assetsDir: 'static' },
 });
