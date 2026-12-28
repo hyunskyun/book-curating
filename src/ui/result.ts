@@ -2,6 +2,7 @@ import {
   AXES, AXIS_ENDS, classify, leanText, recommend, similarityText, type Book, type Scores, type SharedResult,
 } from '../core';
 import { LIFE_NOTE } from '../content/life-note';
+import aisle from '../images/aisle.webp';
 import { TYPE_DETAILS } from '../content/type-details';
 import { cover, esc } from './html';
 import { FOOTER } from './screens';
@@ -61,7 +62,7 @@ export function resultScreen({ scores, fields }: SharedResult, books: readonly B
   ];
   return `
   <div class="result">
-    <section class="hero"><div class="wrap">
+    <section class="hero photo"><img src="${aisle}" width="1024" height="681" alt=""><div class="wrap">
       <p class="lead">나와 가장 가까운 독서 유형</p>
       <h1 class="type-name" tabindex="-1">${esc(first.type.name)}</h1>
       <p class="intro">${esc(first.type.intro)}</p>

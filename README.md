@@ -56,3 +56,5 @@ AI를 끄면 답변은 브라우저 밖으로 나가지 않는다. 켜면 맞춤
 비밀값은 Pages 프로젝트의 Settings > Variables and Secrets와 로컬 `.dev.vars`에만 둔다. 항목 이름은 `.dev.vars.example`에 있다.
 
 글꼴은 [SUIT](https://github.com/sun-typeface/SUIT)(SIL OFL 1.1)이고 라이선스는 `public/suit-license.txt`에 있다.
+
+`src/images/`의 도서관 사진 세 장은 Flickr의 CC BY 2.0 사진을 잘라 쓴 것이다. 출처는 사이트 맨 아래에 있으니 지우지 않는다: Cofrin Library(aisle), Paul Sableman(shelf), Yellow(stack).

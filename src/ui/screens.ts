@@ -1,37 +1,47 @@
-import { FIELDS, FIELD_QUESTION, LIMITS, READER_TYPES, TOTAL_QUESTIONS, type Book, type Field, type Question } from '../core';
-import { ICON_BACK, ICON_CHECK, cover, esc } from './html';
+import { FIELDS, FIELD_QUESTION, LIMITS, READER_TYPES, TOTAL_QUESTIONS, type Field, type Question } from '../core';
+import aisle from '../images/aisle.webp';
+import board from '../images/board.webp';
+import shelf from '../images/shelf.webp';
+import stack from '../images/stack.webp';
+import { ICON_BACK, ICON_CHECK, esc } from './html';
 
 const SITE_NAME = 'TSUTAa 한모 도서 제안 시스템';
 const AI_NOTICE = '맞춤 질문은 AI가 만듭니다. 답변이 Google에 전송되니 이름 같은 개인정보는 적지 마세요. 만 18세 이상만 이용해 주세요.';
 
+/** 출처를 밝혀야 하는 사진(CC BY 2.0) */
+const CREDITS = [
+  ['Cofrin Library', 'https://www.flickr.com/photos/cofrin_library/4093454459'],
+  ['Paul Sableman', 'https://www.flickr.com/photos/pasa/11348348954'],
+  ['Yellow', 'https://www.flickr.com/photos/sizumaru/4893909573'],
+].map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(', ');
+
 export const FOOTER = `
-  <footer class="footer"><div class="wrap"><b>${SITE_NAME}</b><p>개인이 만든 사이트입니다.</p></div></footer>`;
+  <footer class="footer"><div class="wrap"><b>${SITE_NAME}</b><p>개인이 만든 사이트입니다.</p>
+    <p>도서관 사진: ${CREDITS} (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, 잘라서 씀)</p></div></footer>`;
 
-/** 첫 화면에 보여 줄 책. 제작자가 고른 책 가운데 분야가 겹치지 않게 다섯 권 */
-function showcase(books: readonly Book[]): Book[] {
-  const picks: Book[] = [];
-  for (const b of books) {
-    if (!(b.topPick || b.handPicked) || b.isLifeBook || b.caution.includes('비하') || b.title.length > 12) continue;
-    if (picks.length < 5 && !picks.some((p) => p.field === b.field)) picks.push(b);
-  }
-  return picks;
-}
-
-export function startScreen(ai: boolean, books: readonly Book[]): string {
+export function startScreen(ai: boolean): string {
   const types = READER_TYPES.map((t) => `<li><b>${esc(t.name)}</b><span>${esc(t.intro)}</span></li>`).join('');
   return `
   <div class="start">
-    <section class="intro-hero wrap">
+    <section class="intro-hero"><div class="wrap">
       <h1 tabindex="-1">TSUTAa 한모 <br>도서 제안 시스템</h1>
       <p>7개 질문에 답하면 나에게 맞는 책 4권을 찾아 드려요.</p>
       <button class="primary" type="button" data-action="start">질문 시작하기</button>
       <p class="notice">2분 안팎이면 끝나요. ${ai ? '이 사이트는 답변을' : '답변은'} 저장하지 않아요.${ai ? `<br>${AI_NOTICE.replace('만 18세', '<br class="wide">만 18세')}` : ''}</p>
-      <div class="showcase" aria-hidden="true">${showcase(books).map(cover).join('')}</div>
-    </section>
+      <div class="frames">
+        <img class="frame frame-side frame-left" src="${shelf}" width="520" height="522" alt="">
+        <img class="frame frame-side frame-right" src="${stack}" width="520" height="532" alt="">
+        <img class="frame frame-main" src="${board}" width="640" height="752" alt="분필로 ‘한 권 처방’이라고 쓰고 책 읽는 곰을 그린 칠판">
+      </div>
+    </div></section>
     <section class="types"><div class="wrap">
       <h2>나는 어떤 독자일까요?</h2>
       <p>답에 따라 15가지 독서 유형 가운데 가장 가까운 두 가지를 알려 드려요.</p>
       <ul>${types}</ul>
+    </div></section>
+    <section class="closing photo"><img src="${aisle}" width="1024" height="681" alt="" loading="lazy"><div class="wrap">
+      <h2>다음에 읽을 책, 지금 찾아볼까요?</h2>
+      <button class="light" type="button" data-action="start">질문 시작하기</button>
     </div></section>
     ${FOOTER}
   </div>`;
