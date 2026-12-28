@@ -167,7 +167,7 @@ describe('서버', () => {
     const response = await handleQuestion(post(request), env);
     expect(await response.json()).toEqual({ error: 'timeout' });
     expect(Date.now() - start).toBeLessThan(6000);
-  });
+  }, 10_000);
   it('다른 사이트, 긴 입력, 잘못된 입력은 AI를 부르기 전에 거절한다', async () => {
     const mock = upstream(() => gemini(JSON.stringify(reply())));
     const status = async (body: unknown, headers?: Record<string, string>) => (await handleQuestion(post(body, headers), env)).status;
