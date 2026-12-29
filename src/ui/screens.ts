@@ -6,7 +6,7 @@ import stack from '../images/stack.webp';
 import { ICON_BACK, ICON_CHECK, esc } from './html';
 
 const SITE_NAME = 'TSUTAa 한모 도서 제안 시스템';
-const AI_NOTICE = '맞춤 질문은 AI가 만듭니다. 답변이 Google에 전송되니 이름 같은 개인정보는 적지 마세요. 만 18세 이상만 이용해 주세요.';
+export const AI_NOTICE = '맞춤 질문은 AI가 만듭니다. 답변이 Google에 전송되니 이름 같은 개인정보는 적지 마세요. 만 18세 이상만 이용해 주세요.';
 
 /** 출처를 밝혀야 하는 사진(CC BY 2.0) */
 const CREDITS = [
@@ -15,9 +15,10 @@ const CREDITS = [
   ['Yellow', 'https://www.flickr.com/photos/sizumaru/4893909573'],
 ].map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(', ');
 
-export const FOOTER = `
+const footer = (extra = ''): string => `
   <footer class="footer"><div class="wrap"><b>${SITE_NAME}</b><p>개인이 만든 사이트입니다.</p>
-    <p>도서관 사진: ${CREDITS} (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, 잘라서 씀)</p></div></footer>`;
+    <p>도서관 사진: ${CREDITS} (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, 잘라서 씀)</p>${extra}</div></footer>`;
+export const FOOTER = footer();
 
 export function startScreen(ai: boolean): string {
   const types = READER_TYPES.map((t) => `<li><b>${esc(t.name)}</b><span>${esc(t.intro)}</span></li>`).join('');
@@ -43,7 +44,7 @@ export function startScreen(ai: boolean): string {
       <h2>다음에 읽을 책, 지금 찾아볼까요?</h2>
       <button class="light" type="button" data-action="start">질문 시작하기</button>
     </div></section>
-    ${FOOTER}
+    ${footer('<p><a class="data-link" href="/data">데이터</a></p>')}
   </div>`;
 }
 
@@ -111,7 +112,7 @@ const noteField = (note: string): string => `
   <label class="note">재미있게 읽은 책과 이유가 있다면 적어 주세요. <span class="small">(선택, ${LIMITS.note}자까지)</span>
     <textarea name="note" rows="2" maxlength="${LIMITS.note}">${esc(note)}</textarea></label>`;
 
-const SPINNER = '<div class="spinner" aria-hidden="true"></div>';
+export const SPINNER = '<div class="spinner" aria-hidden="true"></div>';
 
 /** AI가 질문을 만드는 동안. 이전과 다시 하기는 그대로 쓸 수 있다. */
 export const waitingScreen = (step: number): string => `

@@ -19,7 +19,7 @@ export interface Recommendation<B> {
 const MATCH_COUNT = 3;
 
 /** 공저는 쉼표, 세미콜론, 빗금, 가운뎃점으로 나눈다. 한 명이라도 겹치면 같은 저자로 본다. 이름 뒤의 역할 표시는 뗀다. */
-function authorsOf(book: RecommendableBook): string[] {
+export function authorsOf(book: RecommendableBook): string[] {
   return book.author
     .split(/[,;/·]/)
     .map((name) => name.trim().replace(/\s+(원작|지음|편역|엮음|옮김)$/, '').replace(/\s+/g, ''))
