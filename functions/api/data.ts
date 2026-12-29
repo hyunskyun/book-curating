@@ -1,6 +1,6 @@
 import { books } from '../../src/server/books';
-import { handleData, type DataEnv } from '../../src/server/data';
+import { handleData } from '../../src/server/data';
+import type { ExperimentEnv } from '../../src/server/experiment';
 
-/** 비밀번호가 맞으면 실험 응답을 준다 */
-export const onRequestPost = ({ request, env }: { request: Request; env: DataEnv }): Promise<Response> =>
-  handleData(request, env, books);
+/** 실험 응답을 누구에게나 준다 */
+export const onRequestGet = ({ env }: { env: ExperimentEnv }): Promise<Response> => handleData(env, books);

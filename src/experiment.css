@@ -40,9 +40,6 @@
 i.recommended{background:var(--main)}
 i.random{background:var(--random)}
 
-.login{display:grid;gap:.75rem;max-width:24rem;margin-bottom:1rem}
-.login label{font-weight:600}
-.login input{min-height:3.25rem;padding:0 1rem;border:1px solid var(--field);border-radius:12px;background:#fff}
 .data h2{margin:3rem 0 .5rem}
 .data p.small{margin-top:.75rem;max-width:46rem}
 .data-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}

@@ -2,5 +2,3 @@
 AI_ENABLED=false
 GEMINI_MODEL=
 GEMINI_API_KEY=
-# 실험 데이터 페이지(/data)를 여는 비밀번호. 12자 이상
-DATA_PASSWORD=

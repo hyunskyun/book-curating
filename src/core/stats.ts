@@ -12,8 +12,6 @@ export interface RatedBook {
   read: boolean;
 }
 export interface ExperimentResponse {
-  id: string;
-  createdAt: string;
   scores: Scores;
   /** 맞춤 질문 3개 가운데 AI가 만든 질문 수 */
   aiQuestions: number;
@@ -105,11 +103,11 @@ const cell = (value: string | number): string => {
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 
-/** 책 한 권이 한 줄이다. 엑셀에서 한글이 깨지지 않게 BOM을 붙인다. */
+/** 책 한 권이 한 줄이다. 번호는 같은 사람의 책을 묶으려고 내려받을 때 붙인다. 엑셀에서 한글이 깨지지 않게 BOM을 붙인다. */
 export function toCsv(responses: readonly ExperimentResponse[]): string {
-  const head = ['응답id', '시각', '목적', '몰입', '난도', '전개', '탐색', 'AI질문수', '화면순서', '책id', '제목', '분야', '구분', '점수', '이미읽음'];
-  const rows = responses.flatMap((r) => r.books.map((b) => [
-    r.id, r.createdAt, r.scores.목적, r.scores.몰입, r.scores.난도, r.scores.전개, r.scores.탐색, r.aiQuestions,
+  const head = ['번호', '목적', '몰입', '난도', '전개', '탐색', 'AI질문수', '화면순서', '책id', '제목', '분야', '구분', '점수', '이미읽음'];
+  const rows = responses.flatMap((r, i) => r.books.map((b) => [
+    i + 1, r.scores.목적, r.scores.몰입, r.scores.난도, r.scores.전개, r.scores.탐색, r.aiQuestions,
     b.position, b.bookId, b.title, b.field ?? '', b.kind === 'recommended' ? '추천' : '무작위', b.score, b.read ? 1 : 0,
   ]));
   return `\uFEFF${[head, ...rows].map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;

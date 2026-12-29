@@ -50,15 +50,10 @@ AI를 끄면 답변은 브라우저 밖으로 나가지 않는다. 켜면 맞춤
 추천한 3권이 같은 분야에서 무작위로 고른 3권보다 더 읽고 싶은지 비교한다.
 
 - `/experiment`: 참가자 화면. 정답은 평가를 저장한 뒤에만 서버가 준다.
-- `/data`: 결과 화면. 비밀번호를 넣어야 열리고 CSV를 내려받을 수 있다.
-- `src/core/experiment.ts`(책 고르기), `src/core/stats.ts`(결과 계산), `src/server/experiment.ts`(저장), `src/server/data.ts`(비밀번호 확인)
+- `/data`: 결과 화면. 누구나 보고 CSV를 내려받을 수 있다. 임의 ID와 시각은 서버가 내보내지 않는다.
+- `src/core/experiment.ts`(책 고르기), `src/core/stats.ts`(결과 계산), `src/server/experiment.ts`(저장), `src/server/data.ts`(결과 공개)
 
-Pages 프로젝트에 두 가지를 설정해야 한다. 없으면 실험은 닫혀 있고 나머지 사이트는 그대로 작동한다.
-
-| 이름 | 값 |
-|---|---|
-| `DB` | D1 연결. 표는 `db/schema.sql`로 만든다 |
-| `DATA_PASSWORD` | `/data` 비밀번호. 12자 이상, Secret으로 저장한다 |
+Pages 프로젝트에 D1을 `DB`라는 이름으로 연결해야 한다. 표는 `db/schema.sql`로 만든다. 연결하지 않으면 실험은 닫혀 있고 나머지 사이트는 그대로 작동한다.
 
 이름, IP, 직접 쓴 글은 저장하지 않는다. 한 번만 참여하는 제한은 브라우저에 남긴 표시로 하므로 시크릿 창이나 다른 기기까지 막지는 못한다.
 

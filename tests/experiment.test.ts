@@ -5,8 +5,8 @@ import {
   AXES, FIELDS, authorsOf, binomialP, byAiQuestions, byField, distribution, loadBooks, pickExperiment, recommend, summarize,
   toCsv, withoutRead, type ExperimentResponse, type Field, type Scores,
 } from '../src/core';
-import { handleData, type DataEnv } from '../src/server/data';
-import { handleExperimentStatus, handleStart, handleSubmit, type Database, type Statement } from '../src/server/experiment';
+import { handleData } from '../src/server/data';
+import { handleExperimentStatus, handleStart, handleSubmit, type Database, type ExperimentEnv, type Statement } from '../src/server/experiment';
 
 const books = loadBooks(readFileSync('data/books.csv', 'utf8'));
 const scoresAt = (...v: number[]) => Object.fromEntries(AXES.map((a, i) => [a, v[i]])) as Scores;
@@ -78,14 +78,13 @@ const SITE = 'https://site.test';
 const post = (body: unknown, origin = SITE) =>
   new Request(`${SITE}/api`, { method: 'POST', headers: { Origin: origin }, body: JSON.stringify(body) });
 const START = { scores: scoresAt(70, 20.5, 60, 40, 80), fields: ['소설', '역사'], aiQuestions: 2 };
-const PASSWORD = 'a-long-test-password';
 
 describe('실험 서버', () => {
   let store: ReturnType<typeof openDb>;
-  let env: DataEnv;
+  let env: ExperimentEnv;
   beforeEach(() => {
     store = openDb();
-    env = { DB: store.db, DATA_PASSWORD: PASSWORD };
+    env = { DB: store.db };
   });
   const start = async (body: unknown = START) => {
     const response = await handleStart(post(body), env, books);
@@ -95,10 +94,6 @@ describe('실험 서버', () => {
   const submit = async (token: unknown, r: unknown = ratings(5, 4, 3, 2, 1, 5)) => {
     const response = await handleSubmit(post({ token, ratings: r }), env);
     return { status: response.status, body: await response.json() };
-  };
-  const data = async (password: unknown, e = env) => {
-    const response = await handleData(post({ password }), e, books);
-    return { status: response.status, text: await response.text(), cache: response.headers.get('Cache-Control') };
   };
 
   it('평가 전 응답에는 정답을 짐작하게 하는 것이 없다', async () => {
@@ -171,34 +166,34 @@ describe('실험 서버', () => {
     }
     expect((await handleStart(post(START, 'https://evil.test'), env, books)).status).toBe(403);
     expect((await handleSubmit(post({}, 'https://evil.test'), env)).status).toBe(403);
-    expect((await handleData(post({ password: PASSWORD }, 'https://evil.test'), env, books)).status).toBe(403);
   });
   it('저장소가 없으면 실험을 열지 않는다', async () => {
     expect(await handleExperimentStatus({}).json()).toEqual({ open: false });
     expect((await handleStart(post(START), {}, books)).status).toBe(503);
     expect((await handleSubmit(post({}), {})).status).toBe(503);
   });
-  it('데이터는 비밀번호가 맞을 때만 준다', async () => {
-    const { token } = JSON.parse((await start()).text);
-    await submit(token);
-    for (const wrong of ['', 'wrong', undefined, `${PASSWORD} `]) {
-      const refused = await data(wrong);
-      expect(refused).toMatchObject({ status: 401, text: '{"error":"wrong-password"}' });
+  it('공개하는 데이터에 임의 ID와 시각이 없다', async () => {
+    for (let n = 0; n < 3; n++) await submit(JSON.parse((await start()).text).token);
+    const response = await handleData(env, books);
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    for (const row of store.rows('responses')) {
+      expect(text).not.toContain(row.id);
+      expect(text).not.toContain(String(row.created_at).slice(0, 10));
     }
-    // 설정하지 않았거나 짧은 비밀번호로는 열리지 않는다
-    for (const weak of [undefined, '', 'short']) expect((await data(weak, { ...env, DATA_PASSWORD: weak })).status).toBe(503);
-    const opened = await data(PASSWORD);
-    expect(opened).toMatchObject({ status: 200, cache: 'no-store' });
-    const { responses } = JSON.parse(opened.text);
-    expect(responses).toHaveLength(1);
+    expect(text).not.toContain(String(store.rows('settings')[0]!.value));
+    const { responses } = JSON.parse(text);
+    expect(responses).toHaveLength(3);
+    expect(Object.keys(responses[0]).sort()).toEqual(['aiQuestions', 'books', 'scores']);
     expect(responses[0]).toMatchObject({ scores: START.scores, aiQuestions: 2 });
     expect(responses[0].books.map((b: { score: number }) => b.score)).toEqual([5, 4, 3, 2, 1, 5]);
+    expect((await handleData({}, books)).status).toBe(503);
   });
 });
 
 /** 앞의 3권이 추천, 뒤의 3권이 무작위 */
 const person = (scores: number[], read: number[] = [], aiQuestions = 0): ExperimentResponse => ({
-  id: 'x', createdAt: '2026-12-29T00:00:00.000Z', scores: scoresAt(1, 2, 3, 4, 5), aiQuestions,
+  scores: scoresAt(1, 2, 3, 4, 5), aiQuestions,
   books: scores.map((score, i) => ({
     position: i + 1, bookId: `b${i}`, title: '제목, "따옴표"', field: i % 3 ? '소설' : '역사',
     kind: i < 3 ? 'recommended' : 'random', score, read: read.includes(i),
@@ -238,7 +233,7 @@ describe('결과 계산', () => {
   it('CSV는 책 한 권이 한 줄이다', () => {
     const lines = toCsv(people).trimEnd().split('\r\n');
     expect(lines).toHaveLength(1 + 24);
-    expect(lines[0]).toMatch(/^\uFEFF응답id,시각/);
-    expect(lines[1]).toBe('x,2026-12-29T00:00:00.000Z,1,2,3,4,5,3,1,b0,"제목, ""따옴표""",역사,추천,5,1');
+    expect(lines[0]).toMatch(/^\uFEFF번호,목적/);
+    expect(lines[1]).toBe('1,1,2,3,4,5,3,1,b0,"제목, ""따옴표""",역사,추천,5,1');
   });
 });

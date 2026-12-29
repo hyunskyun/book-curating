@@ -6,17 +6,6 @@ const points = (v: number | undefined): string => (v === undefined ? '-' : v.toF
 const signed = (v: number | undefined): string => (v === undefined ? '-' : `${v > 0 ? '+' : ''}${v.toFixed(2)}`);
 const chance = (p: number | undefined): string => (p === undefined ? '-' : p < 0.001 ? '0.1% 미만' : `${(p * 100).toFixed(1)}%`);
 
-export const loginScreen = (): string => `
-  <section class="exp"><div class="wrap narrow">
-    <h1>실험 데이터</h1>
-    <p class="exp-lead">제작자만 볼 수 있어요. 비밀번호를 넣어 주세요.</p>
-    <form class="login"><label for="password">비밀번호</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button class="primary" type="submit">열기</button>
-      <p class="message" id="message" role="status"></p></form>
-    <p><a href="/">처음 화면으로 가기</a></p>
-  </div></section>`;
-
 const table = (caption: string, head: string[], rows: string[][]): string => `
   <div class="table"><table><caption>${caption}</caption>
     <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
@@ -88,5 +77,6 @@ export function dataScreen(all: readonly ExperimentResponse[], shown: readonly E
     ${table('AI가 만든 질문 수에 따른 결과', ['맞춤 질문 3개 중', ...SUMMARY_HEAD],
       byAiQuestions(shown).map(({ count, summary }) => [`${count}개`, ...summaryCells(summary)]))}
     <p class="small">나누어 볼수록 사람 수가 적어 차이가 우연히 커질 수 있어요.</p>
+    <p><a href="/">처음 화면으로 가기</a></p>
   </div></section>`;
 }

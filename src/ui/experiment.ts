@@ -12,8 +12,8 @@ export const consentScreen = (ai: boolean): string => `
     <h1 tabindex="-1">추천 검증 실험</h1>
     <p class="exp-lead">질문 7개에 답한 뒤 책 6권을 보고, 얼마나 읽고 싶은지 평가해 주세요.</p>
     <div class="exp-box">
-      <p>6권 중 일부는 무작위로 고른 책이며, 평가가 끝나면 알려 드립니다. 응답은 이름 없이 저장됩니다.</p>
-      <p class="small">취향 점수, 책 평가, 읽은 책 표시, 시각, AI가 만든 질문 수를 저장해요. 직접 쓴 글은 저장하지 않아요.</p>
+      <p>6권 중 일부는 무작위로 고른 책이며, 평가가 끝나면 알려 드립니다. 응답은 이름 없이 저장되며, 모은 결과는 누구나 볼 수 있게 공개됩니다.</p>
+      <p class="small">취향 점수, 책 평가, 읽은 책 표시, AI가 만든 질문 수를 저장하고 공개해요. 참여한 시각은 저장만 하고 공개하지 않아요. 직접 쓴 글은 저장하지 않아요.</p>
       ${ai ? `<p class="small">${AI_NOTICE}</p>` : ''}
     </div>
     <label class="agree"><input type="checkbox" name="agree"> 내용을 읽었고, 참여에 동의해요.</label>

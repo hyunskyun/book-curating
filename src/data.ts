@@ -1,34 +1,24 @@
 import './style.css';
 import './experiment.css';
 import { toCsv, withoutRead, type ExperimentResponse } from './core';
-import { app, say } from './dom';
-import { dataScreen, loginScreen } from './ui/data';
+import { app } from './dom';
+import { dataScreen } from './ui/data';
+import { SPINNER } from './ui/screens';
+import { messageScreen } from './ui/experiment';
 
 let responses: ExperimentResponse[] = [];
 let skipRead = false;
 
-const ERRORS: Record<number, string> = {
-  401: '비밀번호가 맞지 않아요.',
-  503: '아직 저장소나 비밀번호를 설정하지 않았어요.',
-};
-
-async function login(password: string): Promise<void> {
-  say('불러오고 있어요.');
-  let status = 0;
+async function load(): Promise<void> {
+  app.innerHTML = `<section class="analyzing">${SPINNER}<h1>실험 데이터를 불러오고 있어요</h1></section>`;
   try {
-    const response = await fetch('/api/data', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-      signal: AbortSignal.timeout(15_000),
-    });
-    status = response.status;
-    if (response.ok) {
-      responses = (await response.json()).responses;
-      return draw();
-    }
-  } catch { /* 아래에서 알린다 */ }
-  say(ERRORS[status] ?? '불러오지 못했어요. 잠시 뒤에 다시 해 주세요.');
+    const response = await fetch('/api/data', { signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) throw new Error(String(response.status));
+    responses = (await response.json()).responses;
+    draw();
+  } catch {
+    app.innerHTML = messageScreen('데이터를 불러오지 못했어요', '잠시 뒤에 다시 눌러 주세요.', { name: 'reload', label: '다시 불러오기' });
+  }
 }
 
 function draw(): void {
@@ -43,10 +33,6 @@ function download(): void {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-app.addEventListener('submit', (event) => {
-  event.preventDefault();
-  void login(app.querySelector<HTMLInputElement>('#password')!.value);
-});
 app.addEventListener('change', (event) => {
   const input = event.target as HTMLInputElement;
   if (input.name !== 'scope') return;
@@ -55,7 +41,9 @@ app.addEventListener('change', (event) => {
   app.querySelector<HTMLInputElement>('input[name=scope]:checked')?.focus();
 });
 app.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('[data-action=csv]')) download();
+  const action = (event.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action;
+  if (action === 'csv') download();
+  else if (action === 'reload') void load();
 });
 
-app.innerHTML = loginScreen();
+void load();
